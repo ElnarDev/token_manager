@@ -1,11 +1,960 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="refresh" content="0; url=brand-identity.html">
-  <title>Garden & Backyard Maintenance</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Garden & Backyard Maintenance — Brand Identity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --forest:    #1B3A2D;
+    --sage:      #4E7A61;
+    --fern:      #7FA882;
+    --mist:      #B8CEBC;
+    --cream:     #F4EFE6;
+    --parchment: #E8E0D0;
+    --terra:     #C4622D;
+    --clay:      #8B3E18;
+    --charcoal:  #2A2A25;
+    --ash:       #6B6B62;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Jost', system-ui, sans-serif;
+  }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--charcoal);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── PAGE SECTIONS ── */
+  .page { max-width: 900px; margin: 0 auto; padding: 60px 40px; }
+  .section { margin-bottom: 80px; }
+  .section-label {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--parchment);
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: var(--forest);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, #2A5240 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cover-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='0.5'%3E%3Cellipse cx='30' cy='15' rx='8' ry='12'/%3E%3Cellipse cx='15' cy='40' rx='8' ry='12' transform='rotate(-30 15 40)'/%3E%3Cellipse cx='45' cy='40' rx='8' ry='12' transform='rotate(30 45 40)'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 60px 60px;
+  }
+  .cover-year {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--fern);
+    text-transform: uppercase;
+    margin-bottom: 48px;
+    position: relative;
+  }
+  .cover-logo { position: relative; margin-bottom: 40px; }
+  .cover-wordmark {
+    font-family: var(--serif);
+    font-size: 56px;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+  }
+  .cover-wordmark span {
+    color: var(--terra);
+    font-style: italic;
+  }
+  .cover-sub {
+    font-size: 11px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--mist);
+    margin-bottom: 60px;
+    position: relative;
+  }
+  .cover-tagline {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-style: italic;
+    color: var(--fern);
+    position: relative;
+  }
+  .cover-divider {
+    width: 40px;
+    height: 0.5px;
+    background: var(--terra);
+    margin: 24px auto;
+  }
+  .cover-doc-title {
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ash);
+    margin-top: 80px;
+    position: relative;
+  }
+
+  /* ── LOGO SECTION ── */
+  .logo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .logo-card {
+    border-radius: 16px;
+    padding: 48px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 220px;
+    position: relative;
+  }
+  .logo-card.light { background: var(--cream); border: 0.5px solid var(--parchment); }
+  .logo-card.dark { background: var(--forest); }
+  .logo-card.terra { background: var(--terra); }
+  .logo-card.parchment { background: var(--parchment); border: 0.5px solid #D5CBBA; }
+  .logo-card-label {
+    position: absolute;
+    bottom: 16px;
+    left: 0; right: 0;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+  .logo-card.light .logo-card-label { color: var(--ash); }
+  .logo-card.dark .logo-card-label { color: var(--fern); }
+  .logo-card.terra .logo-card-label { color: rgba(255,255,255,0.6); }
+  .logo-card.parchment .logo-card-label { color: var(--ash); }
+
+  /* Logotype inline style */
+  .logotype {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .logotype-stacked {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-name {
+    font-family: var(--serif);
+    font-weight: 400;
+    line-height: 1;
+  }
+  .brand-sub-text {
+    font-family: var(--sans);
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* ── COLOR PALETTE ── */
+  .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .color-swatch {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+  .swatch-fill { height: 100px; }
+  .swatch-info {
+    background: white;
+    padding: 12px;
+    font-size: 11px;
+  }
+  .swatch-name {
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--charcoal);
+    margin-bottom: 2px;
+  }
+  .swatch-hex { color: var(--ash); font-family: 'Courier New', monospace; }
+  .swatch-use { color: var(--ash); font-size: 10px; margin-top: 4px; }
+
+  /* ── TYPOGRAPHY ── */
+  .type-example { margin-bottom: 40px; padding-bottom: 40px; border-bottom: 0.5px solid var(--parchment); }
+  .type-example:last-child { border-bottom: none; }
+  .type-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .type-family { font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sage); font-weight: 600; }
+  .type-use { font-size: 11px; color: var(--ash); }
+  .type-display {
+    font-family: var(--serif);
+    font-size: 52px;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--forest);
+    margin-bottom: 8px;
+  }
+  .type-heading {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-weight: 400;
+    color: var(--forest);
+    margin-bottom: 4px;
+  }
+  .type-subhead {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--sage);
+  }
+  .type-body-example {
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--charcoal);
+    line-height: 1.7;
+    max-width: 560px;
+  }
+  .type-label-example {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--sage);
+  }
+
+  /* ── BUSINESS CARD ── */
+  .cards-row {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .biz-card {
+    width: 340px;
+    height: 190px;
+    border-radius: 12px;
+    padding: 28px 32px;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  }
+  .biz-card-front { background: var(--forest); }
+  .biz-card-back { background: var(--cream); border: 0.5px solid var(--parchment); }
+
+  .biz-card-front .card-pattern {
+    position: absolute;
+    right: -20px; bottom: -20px;
+    width: 140px; height: 140px;
+    opacity: 0.08;
+  }
+  .biz-card-name {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--cream);
+    margin-bottom: 2px;
+  }
+  .biz-card-role {
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--fern);
+    margin-bottom: 20px;
+  }
+  .biz-card-contacts { margin-top: auto; }
+  .biz-card-contact {
+    font-size: 11px;
+    color: var(--mist);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .biz-card-back-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    text-align: center;
+  }
+  .biz-back-name {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--forest);
+    line-height: 1.1;
+  }
+  .biz-back-sub {
+    font-size: 8px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-top: 8px;
+  }
+  .biz-back-line {
+    width: 32px;
+    height: 0.5px;
+    background: var(--terra);
+    margin: 12px auto;
+  }
+  .biz-back-tagline {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 12px;
+    color: var(--ash);
+  }
+
+  /* ── BRAND PATTERN ── */
+  .pattern-showcase {
+    border-radius: 16px;
+    overflow: hidden;
+    height: 220px;
+    position: relative;
+  }
+  .pattern-colors { display: flex; gap: 16px; margin-top: 20px; flex-wrap: wrap; }
+  .pattern-color-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--ash);
+  }
+  .chip-dot {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── ICON SYSTEM ── */
+  .icon-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .icon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 8px;
+    background: white;
+    border-radius: 12px;
+    border: 0.5px solid var(--parchment);
+  }
+  .icon-label { font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ash); text-align: center; }
+
+  /* ── USAGE RULES ── */
+  .rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .rule-card {
+    border-radius: 12px;
+    padding: 28px;
+  }
+  .rule-card.do { background: #EAF3DE; border: 0.5px solid #B0CC90; }
+  .rule-card.dont { background: #FAECE7; border: 0.5px solid #EBB89A; }
+  .rule-header {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .rule-card.do .rule-header { color: #3B6D11; }
+  .rule-card.dont .rule-header { color: #993C1D; }
+  .rule-item {
+    font-size: 13px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: var(--charcoal);
+  }
+  .rule-item::before {
+    content: '—';
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+  .rule-card.do .rule-item::before { color: #639922; }
+  .rule-card.dont .rule-item::before { color: #C4622D; }
+
+  /* ── SOCIAL KIT ── */
+  .social-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .social-item {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+  .social-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ash);
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  /* ── DIVIDER ── */
+  .ornament {
+    text-align: center;
+    color: var(--terra);
+    font-size: 20px;
+    margin: 24px 0;
+    letter-spacing: 12px;
+    opacity: 0.5;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--charcoal);
+    text-align: center;
+    padding: 48px 40px;
+    color: var(--ash);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+  .footer-brand {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+
+  @media print {
+    .cover { min-height: auto; page-break-after: always; }
+    .section { page-break-inside: avoid; }
+  }
+</style>
 </head>
 <body>
-  <a href="brand-identity.html">Cargando...</a>
+
+<!-- ────────────────────────── COVER ────────────────────────── -->
+<div class="cover">
+  <div class="cover-pattern"></div>
+  <div class="cover-year">Manual de Identidad Visual</div>
+
+  <div class="cover-logo">
+    <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Leaf mark icon -->
+      <circle cx="40" cy="40" r="38" stroke="#4E7A61" stroke-width="0.5"/>
+      <path d="M40 14 C40 14 58 22 58 40 C58 52 50 62 40 66 C30 62 22 52 22 40 C22 22 40 14 40 14Z" fill="#2A5240"/>
+      <path d="M40 66 L40 28" stroke="#7FA882" stroke-width="0.8"/>
+      <path d="M40 44 C40 44 32 36 28 28" stroke="#7FA882" stroke-width="0.6" fill="none"/>
+      <path d="M40 38 C40 38 48 32 52 24" stroke="#7FA882" stroke-width="0.6" fill="none"/>
+      <path d="M40 52 C40 52 34 46 30 40" stroke="#7FA882" stroke-width="0.5" fill="none"/>
+    </svg>
+  </div>
+
+  <div class="cover-wordmark">
+    Garden <span>&</span> Backyard<br>Maintenance
+  </div>
+  <div class="cover-divider"></div>
+  <div class="cover-tagline">Where nature meets craftsmanship</div>
+  <div class="cover-doc-title">Brand Identity Package · 2026</div>
+</div>
+
+<!-- ────────────────────────── CONTENT ────────────────────────── -->
+<div class="page">
+
+  <!-- ── LOGO VARIATIONS ── -->
+  <div class="section">
+    <div class="section-label">01 — Sistema de Logo</div>
+
+    <div class="logo-grid">
+
+      <!-- Primary Light -->
+      <div class="logo-card light">
+        <div class="logotype-stacked">
+          <svg width="48" height="48" viewBox="0 0 80 80" fill="none">
+            <path d="M40 10 C40 10 62 20 62 40 C62 56 52 66 40 70 C28 66 18 56 18 40 C18 20 40 10 40 10Z" fill="#1B3A2D"/>
+            <path d="M40 70 L40 24" stroke="#7FA882" stroke-width="1.2"/>
+            <path d="M40 48 C40 48 30 38 25 26" stroke="#7FA882" stroke-width="0.9" fill="none"/>
+            <path d="M40 38 C40 38 50 30 55 18" stroke="#7FA882" stroke-width="0.9" fill="none"/>
+          </svg>
+          <div>
+            <div class="brand-name" style="font-size:20px; color:#1B3A2D; text-align:center;">Garden & Backyard</div>
+            <div class="brand-sub-text" style="color:#4E7A61; text-align:center; margin-top:3px;">Maintenance</div>
+          </div>
+        </div>
+        <div class="logo-card-label">Versión clara</div>
+      </div>
+
+      <!-- Primary Dark -->
+      <div class="logo-card dark">
+        <div class="logotype-stacked">
+          <svg width="48" height="48" viewBox="0 0 80 80" fill="none">
+            <path d="M40 10 C40 10 62 20 62 40 C62 56 52 66 40 70 C28 66 18 56 18 40 C18 20 40 10 40 10Z" fill="#F4EFE6"/>
+            <path d="M40 70 L40 24" stroke="#7FA882" stroke-width="1.2"/>
+            <path d="M40 48 C40 48 30 38 25 26" stroke="#7FA882" stroke-width="0.9" fill="none"/>
+            <path d="M40 38 C40 38 50 30 55 18" stroke="#7FA882" stroke-width="0.9" fill="none"/>
+          </svg>
+          <div>
+            <div class="brand-name" style="font-size:20px; color:#F4EFE6; text-align:center;">Garden & Backyard</div>
+            <div class="brand-sub-text" style="color:#7FA882; text-align:center; margin-top:3px;">Maintenance</div>
+          </div>
+        </div>
+        <div class="logo-card-label">Versión oscura</div>
+      </div>
+
+      <!-- Horizontal Light -->
+      <div class="logo-card parchment">
+        <div class="logotype">
+          <svg width="36" height="36" viewBox="0 0 80 80" fill="none">
+            <path d="M40 10 C40 10 62 20 62 40 C62 56 52 66 40 70 C28 66 18 56 18 40 C18 20 40 10 40 10Z" fill="#1B3A2D"/>
+            <path d="M40 70 L40 24" stroke="#7FA882" stroke-width="1.5"/>
+            <path d="M40 48 C40 48 30 38 25 26" stroke="#7FA882" stroke-width="1.1" fill="none"/>
+            <path d="M40 38 C40 38 50 30 55 18" stroke="#7FA882" stroke-width="1.1" fill="none"/>
+          </svg>
+          <div>
+            <div class="brand-name" style="font-size:16px; color:#1B3A2D; line-height:1;">Garden & Backyard</div>
+            <div class="brand-sub-text" style="color:#4E7A61; margin-top:2px;">Maintenance</div>
+          </div>
+        </div>
+        <div class="logo-card-label">Versión horizontal</div>
+      </div>
+
+      <!-- Icon / Monogram -->
+      <div class="logo-card terra">
+        <svg width="64" height="64" viewBox="0 0 80 80" fill="none">
+          <circle cx="40" cy="40" r="36" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+          <path d="M40 8 C40 8 66 20 66 40 C66 58 54 70 40 74 C26 70 14 58 14 40 C14 20 40 8 40 8Z" fill="rgba(255,255,255,0.15)"/>
+          <path d="M40 74 L40 20" stroke="rgba(255,255,255,0.8)" stroke-width="1.2"/>
+          <path d="M40 50 C40 50 28 38 22 22" stroke="rgba(255,255,255,0.7)" stroke-width="0.9" fill="none"/>
+          <path d="M40 38 C40 38 52 28 58 12" stroke="rgba(255,255,255,0.7)" stroke-width="0.9" fill="none"/>
+        </svg>
+        <div class="logo-card-label" style="color:rgba(255,255,255,0.6);">Ícono / Avatar</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="ornament">· · ·</div>
+
+  <!-- ── COLOR PALETTE ── -->
+  <div class="section" style="margin-top:60px;">
+    <div class="section-label">02 — Paleta de Colores</div>
+
+    <div class="palette-grid">
+      <div class="color-swatch">
+        <div class="swatch-fill" style="background:#1B3A2D;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Forest</div>
+          <div class="swatch-hex">#1B3A2D</div>
+          <div class="swatch-use">Principal · Fondos oscuros</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-fill" style="background:#4E7A61;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Sage</div>
+          <div class="swatch-hex">#4E7A61</div>
+          <div class="swatch-use">Secundario · Textos medio</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-fill" style="background:#B8CEBC;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Mist</div>
+          <div class="swatch-hex">#B8CEBC</div>
+          <div class="swatch-use">Terciario · Fondos suaves</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-fill" style="background:#C4622D;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Terra</div>
+          <div class="swatch-hex">#C4622D</div>
+          <div class="swatch-use">Acento · CTAs · Detalles</div>
+        </div>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-fill" style="background:#F4EFE6;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Cream</div>
+          <div class="swatch-hex">#F4EFE6</div>
+          <div class="swatch-use">Base · Fondos claros</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TYPOGRAPHY ── -->
+  <div class="section">
+    <div class="section-label">03 — Tipografía</div>
+
+    <div class="type-example">
+      <div class="type-meta">
+        <span class="type-family">Cormorant Garamond</span>
+        <span class="type-use">— Titulares, nombre de marca, elementos editoriales</span>
+      </div>
+      <div class="type-display">Garden & Backyard</div>
+      <div class="type-heading">Servicio profesional<br>para tu jardín</div>
+      <div class="type-subhead">Where nature meets craftsmanship</div>
+    </div>
+
+    <div class="type-example">
+      <div class="type-meta">
+        <span class="type-family">Jost</span>
+        <span class="type-use">— Cuerpo de texto, etiquetas, precios, UI</span>
+      </div>
+      <p class="type-body-example">
+        Ofrecemos un servicio completo de mantenimiento de jardines y patios. Desde el diseño hasta la ejecución, nos encargamos de que tu espacio exterior luzca impecable durante todo el año.
+      </p>
+      <div style="margin-top:16px;" class="type-label-example">Solicita una cotización gratuita</div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+      <div style="background:var(--forest); border-radius:12px; padding:28px;">
+        <div style="font-family:var(--serif); font-size:13px; color:var(--fern); letter-spacing:0.15em; text-transform:uppercase; margin-bottom:8px;">Poda de árboles</div>
+        <div style="font-family:var(--serif); font-size:28px; color:var(--cream); font-weight:300;">$45 <span style="font-size:14px; color:var(--mist);">/ hora</span></div>
+        <div style="font-size:12px; color:var(--mist); margin-top:8px; font-family:var(--sans);">Incluye limpieza de residuos</div>
+      </div>
+      <div style="background:white; border-radius:12px; padding:28px; border:0.5px solid var(--parchment);">
+        <div style="font-family:var(--sans); font-size:11px; color:var(--sage); letter-spacing:0.2em; text-transform:uppercase; margin-bottom:8px;">Mantenimiento mensual</div>
+        <div style="font-family:var(--serif); font-size:28px; color:var(--forest); font-weight:400;">$180 <span style="font-size:14px; color:var(--ash);">/ mes</span></div>
+        <div style="font-size:12px; color:var(--ash); margin-top:8px; font-family:var(--sans);">Servicio completo · 2 visitas</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── BUSINESS CARD ── -->
+  <div class="section">
+    <div class="section-label">04 — Tarjeta de Presentación</div>
+
+    <div class="cards-row">
+      <!-- Front -->
+      <div class="biz-card biz-card-front">
+        <svg class="card-pattern" viewBox="0 0 140 140" fill="none" style="position:absolute;right:-10px;bottom:-10px;width:140px;height:140px;opacity:0.12;">
+          <path d="M70 10 C70 10 110 30 110 70 C110 100 90 120 70 130 C50 120 30 100 30 70 C30 30 70 10 70 10Z" fill="white"/>
+          <path d="M70 130 L70 30" stroke="white" stroke-width="2"/>
+          <path d="M70 80 C70 80 46 58 36 30" stroke="white" stroke-width="1.5" fill="none"/>
+          <path d="M70 58 C70 58 94 42 104 14" stroke="white" stroke-width="1.5" fill="none"/>
+        </svg>
+        <div style="flex:1;">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+            <svg width="24" height="24" viewBox="0 0 80 80" fill="none">
+              <path d="M40 10 C40 10 62 20 62 40 C62 56 52 66 40 70 C28 66 18 56 18 40 C18 20 40 10 40 10Z" fill="rgba(244,239,230,0.2)"/>
+              <path d="M40 70 L40 24" stroke="#7FA882" stroke-width="2"/>
+              <path d="M40 48 C40 48 30 38 25 26" stroke="#7FA882" stroke-width="1.5" fill="none"/>
+              <path d="M40 38 C40 38 50 30 55 18" stroke="#7FA882" stroke-width="1.5" fill="none"/>
+            </svg>
+            <div>
+              <div style="font-family:var(--serif);font-size:12px;color:var(--cream);line-height:1;">Garden & Backyard</div>
+              <div style="font-size:7px;letter-spacing:0.25em;text-transform:uppercase;color:var(--fern);">Maintenance</div>
+            </div>
+          </div>
+          <div class="biz-card-name">Cesar Jimenez</div>
+          <div class="biz-card-role">Fundador · Jardinero Profesional</div>
+        </div>
+        <div class="biz-card-contacts">
+          <div class="biz-card-contact">
+            <span style="color:var(--terra);font-size:10px;">◆</span>
+            +1 (916) 515-6039
+          </div>
+          <div class="biz-card-contact">
+            <span style="color:var(--terra);font-size:10px;">◆</span>
+            hello@gardenbackyard.com
+          </div>
+          <div class="biz-card-contact">
+            <span style="color:var(--terra);font-size:10px;">◆</span>
+            www.gardenbackyard.com
+          </div>
+        </div>
+      </div>
+
+      <!-- Back -->
+      <div class="biz-card biz-card-back">
+        <div class="biz-back-logo">
+          <svg width="40" height="40" viewBox="0 0 80 80" fill="none">
+            <path d="M40 10 C40 10 62 20 62 40 C62 56 52 66 40 70 C28 66 18 56 18 40 C18 20 40 10 40 10Z" fill="#1B3A2D"/>
+            <path d="M40 70 L40 24" stroke="#7FA882" stroke-width="1.5"/>
+            <path d="M40 48 C40 48 30 38 25 26" stroke="#7FA882" stroke-width="1.1" fill="none"/>
+            <path d="M40 38 C40 38 50 30 55 18" stroke="#7FA882" stroke-width="1.1" fill="none"/>
+          </svg>
+          <div class="biz-back-name">Garden &<br>Backyard</div>
+          <div class="biz-back-sub">Maintenance</div>
+          <div class="biz-back-line"></div>
+          <div class="biz-back-tagline">Where nature meets craftsmanship</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:16px; font-size:11px; color:var(--ash);">
+      Dimensiones estándar: 3.5" × 2" (89mm × 51mm) · Papel: Kraft 350gsm o Lino 300gsm con barniz selectivo
+    </div>
+  </div>
+
+  <!-- ── BRAND PATTERN ── -->
+  <div class="section">
+    <div class="section-label">05 — Patrón de Marca</div>
+
+    <!-- Dark pattern -->
+    <div class="pattern-showcase" style="background:#1B3A2D; margin-bottom:16px;">
+      <svg width="100%" height="220" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="leafPattern" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+            <g opacity="0.15" fill="none" stroke="#F4EFE6" stroke-width="0.7">
+              <path d="M40 8 C40 8 55 18 55 32 C55 42 48 50 40 54 C32 50 25 42 25 32 C25 18 40 8 40 8Z"/>
+              <path d="M40 54 L40 14" />
+              <path d="M40 38 C40 38 32 30 28 18" />
+              <path d="M40 30 C40 30 48 24 52 12" />
+            </g>
+          </pattern>
+        </defs>
+        <rect width="100%" height="220" fill="url(#leafPattern)"/>
+        <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" fill="#F4EFE6" font-family="'Cormorant Garamond', serif" font-size="28" font-weight="300" opacity="0.4">Garden &amp; Backyard Maintenance</text>
+      </svg>
+    </div>
+
+    <!-- Light pattern -->
+    <div class="pattern-showcase" style="background:#F4EFE6; border:0.5px solid var(--parchment);">
+      <svg width="100%" height="220" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="leafPattern2" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+            <g opacity="0.12" fill="none" stroke="#1B3A2D" stroke-width="0.7">
+              <path d="M40 8 C40 8 55 18 55 32 C55 42 48 50 40 54 C32 50 25 42 25 32 C25 18 40 8 40 8Z"/>
+              <path d="M40 54 L40 14"/>
+              <path d="M40 38 C40 38 32 30 28 18"/>
+              <path d="M40 30 C40 30 48 24 52 12"/>
+            </g>
+          </pattern>
+        </defs>
+        <rect width="100%" height="220" fill="url(#leafPattern2)"/>
+        <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle" fill="#1B3A2D" font-family="'Cormorant Garamond', serif" font-size="28" font-weight="300" opacity="0.25">Garden &amp; Backyard Maintenance</text>
+      </svg>
+    </div>
+
+    <div class="pattern-colors">
+      <div class="pattern-color-chip"><div class="chip-dot" style="background:#1B3A2D;"></div>Forest sobre Cream</div>
+      <div class="pattern-color-chip"><div class="chip-dot" style="background:#F4EFE6; border:0.5px solid #D5CBBA;"></div>Cream sobre Forest</div>
+      <div class="pattern-color-chip"><div class="chip-dot" style="background:#C4622D;"></div>Terra como acento puntual</div>
+    </div>
+  </div>
+
+  <!-- ── SERVICIOS / ICON SYSTEM ── -->
+  <div class="section">
+    <div class="section-label">06 — Íconos de Servicios</div>
+
+    <div class="icon-grid">
+      <div class="icon-item">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <path d="M16 4 C16 4 24 8 24 16 C24 22 20 26 16 28 C12 26 8 22 8 16 C8 8 16 4 16 4Z" stroke="#1B3A2D" stroke-width="1" fill="#EAF3DE"/>
+          <line x1="16" y1="28" x2="16" y2="10" stroke="#4E7A61" stroke-width="0.8"/>
+          <path d="M16 20 C16 20 12 16 10 10" stroke="#4E7A61" stroke-width="0.7" fill="none"/>
+          <path d="M16 16 C16 16 20 12 22 6" stroke="#4E7A61" stroke-width="0.7" fill="none"/>
+        </svg>
+        <div class="icon-label">Poda</div>
+      </div>
+      <div class="icon-item">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect x="4" y="22" width="24" height="3" rx="1.5" stroke="#1B3A2D" stroke-width="1" fill="#EAF3DE"/>
+          <line x1="8" y1="22" x2="8" y2="14" stroke="#4E7A61" stroke-width="0.8"/>
+          <line x1="13" y1="22" x2="13" y2="10" stroke="#4E7A61" stroke-width="0.8"/>
+          <line x1="18" y1="22" x2="18" y2="12" stroke="#4E7A61" stroke-width="0.8"/>
+          <line x1="23" y1="22" x2="23" y2="16" stroke="#4E7A61" stroke-width="0.8"/>
+        </svg>
+        <div class="icon-label">Césped</div>
+      </div>
+      <div class="icon-item">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="14" r="8" stroke="#1B3A2D" stroke-width="1" fill="#EAF3DE"/>
+          <circle cx="16" cy="14" r="4" stroke="#4E7A61" stroke-width="0.8" fill="none"/>
+          <line x1="16" y1="22" x2="16" y2="28" stroke="#4E7A61" stroke-width="0.8"/>
+          <line x1="10" y1="26" x2="22" y2="26" stroke="#1B3A2D" stroke-width="1"/>
+        </svg>
+        <div class="icon-label">Arbustos</div>
+      </div>
+      <div class="icon-item">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <path d="M6 26 C6 26 10 14 16 14 C22 14 26 26 26 26" stroke="#1B3A2D" stroke-width="1" fill="#EAF3DE"/>
+          <path d="M16 14 C16 14 14 8 10 6" stroke="#4E7A61" stroke-width="0.8" fill="none"/>
+          <path d="M16 14 C16 14 18 8 22 7" stroke="#4E7A61" stroke-width="0.8" fill="none"/>
+          <line x1="4" y1="26" x2="28" y2="26" stroke="#1B3A2D" stroke-width="1"/>
+        </svg>
+        <div class="icon-label">Árboles</div>
+      </div>
+      <div class="icon-item">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <path d="M8 24 L8 12 L16 6 L24 12 L24 24" stroke="#1B3A2D" stroke-width="1" fill="#EAF3DE"/>
+          <rect x="12" y="18" width="8" height="6" stroke="#4E7A61" stroke-width="0.7" fill="none"/>
+          <line x1="6" y1="24" x2="26" y2="24" stroke="#1B3A2D" stroke-width="1"/>
+        </svg>
+        <div class="icon-label">Diseño</div>
+      </div>
+      <div class="icon-item">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <path d="M8 20 C8 20 12 10 16 10 C20 10 24 20 24 20" stroke="#4E7A61" stroke-width="0.8" fill="none"/>
+          <circle cx="16" cy="20" r="4" stroke="#1B3A2D" stroke-width="1" fill="#EAF3DE"/>
+          <path d="M14 26 C14 26 13 29 16 29 C19 29 18 26 18 26" stroke="#4E7A61" stroke-width="0.7" fill="none"/>
+        </svg>
+        <div class="icon-label">Riego</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SOCIAL MEDIA KIT ── -->
+  <div class="section">
+    <div class="section-label">07 — Kit Digital</div>
+
+    <div class="social-grid">
+      <!-- Profile avatar -->
+      <div>
+        <div class="social-item" style="aspect-ratio:1; display:flex; align-items:center; justify-content:center; background:#1B3A2D;">
+          <svg width="60%" height="60%" viewBox="0 0 80 80" fill="none">
+            <path d="M40 8 C40 8 64 20 64 40 C64 58 52 70 40 74 C28 70 16 58 16 40 C16 20 40 8 40 8Z" fill="#2A5240"/>
+            <path d="M40 74 L40 20" stroke="#7FA882" stroke-width="1.5"/>
+            <path d="M40 52 C40 52 27 38 22 20" stroke="#7FA882" stroke-width="1.1" fill="none"/>
+            <path d="M40 38 C40 38 53 28 58 10" stroke="#7FA882" stroke-width="1.1" fill="none"/>
+          </svg>
+        </div>
+        <div class="social-label">Avatar / Perfil</div>
+      </div>
+
+      <!-- Post card -->
+      <div>
+        <div class="social-item" style="aspect-ratio:1; background:#F4EFE6; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; text-align:center;">
+          <div style="font-family:var(--sans); font-size:9px; letter-spacing:0.25em; text-transform:uppercase; color:var(--sage); margin-bottom:8px;">Servicio del mes</div>
+          <div style="font-family:var(--serif); font-size:22px; color:var(--forest); line-height:1.1; margin-bottom:8px;">Poda de<br>temporada</div>
+          <div style="width:24px; height:0.5px; background:var(--terra); margin:8px auto;"></div>
+          <div style="font-size:11px; color:var(--ash);">Desde $45/hora</div>
+        </div>
+        <div class="social-label">Post Instagram</div>
+      </div>
+
+      <!-- Story / Banner -->
+      <div>
+        <div class="social-item" style="aspect-ratio:1; background:#1B3A2D; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; text-align:center; position:relative; overflow:hidden;">
+          <div style="position:absolute; inset:0; opacity:0.06;">
+            <svg width="100%" height="100%"><defs><pattern id="sp" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M25 5 C25 5 36 12 36 22 C36 30 31 36 25 38 C19 36 14 30 14 22 C14 12 25 5 25 5Z" stroke="white" stroke-width="0.5" fill="none"/></pattern></defs><rect width="100%" height="100%" fill="url(#sp)"/></svg>
+          </div>
+          <div style="font-family:var(--serif); font-size:11px; font-style:italic; color:var(--fern); margin-bottom:6px; position:relative;">¿Tu jardín necesita atención?</div>
+          <div style="font-family:var(--serif); font-size:20px; color:var(--cream); line-height:1.1; position:relative;">Llámanos hoy</div>
+          <div style="width:24px; height:0.5px; background:var(--terra); margin:10px auto; position:relative;"></div>
+          <div style="font-size:10px; color:var(--mist); position:relative;">+1 (555) 234-5678</div>
+        </div>
+        <div class="social-label">Banner / Story</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── USAGE RULES ── -->
+  <div class="section">
+    <div class="section-label">08 — Guía de Uso</div>
+
+    <div class="rules-grid">
+      <div class="rule-card do">
+        <div class="rule-header">✓ Sí usar</div>
+        <div class="rule-item">Logo sobre fondos Forest, Cream o Terra únicamente</div>
+        <div class="rule-item">Cormorant Garamond para todos los títulos de marca</div>
+        <div class="rule-item">Mantener el espacio de respiro alrededor del logo (≥ 20% del alto del logo)</div>
+        <div class="rule-item">Terra solo como color de acento, nunca dominante</div>
+        <div class="rule-item">Fotografías con paleta cálida y tonos naturales</div>
+        <div class="rule-item">Mayúsculas solo en etiquetas y tracking ≥ 0.2em</div>
+      </div>
+      <div class="rule-card dont">
+        <div class="rule-header">✗ No usar</div>
+        <div class="rule-item">Distorsionar, rotar o cambiar proporciones del logo</div>
+        <div class="rule-item">Usar colores no aprobados (neón, azul brillante, etc.)</div>
+        <div class="rule-item">Aplicar sombras o efectos al logo (bisel, relieve, resplandor)</div>
+        <div class="rule-item">Colocar el logo sobre fondos con bajo contraste</div>
+        <div class="rule-item">Usar Cormorant Garamond en peso Bold o Black</div>
+        <div class="rule-item">Mezclar con otras tipografías decorativas no aprobadas</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── LETTERHEAD PREVIEW ── -->
+  <div class="section">
+    <div class="section-label">09 — Papelería</div>
+
+    <div style="background:white; border-radius:16px; overflow:hidden; border:0.5px solid var(--parchment); box-shadow:0 8px 32px rgba(0,0,0,0.08);">
+      <!-- Header -->
+      <div style="background:var(--forest); padding:32px 40px; display:flex; align-items:center; justify-content:space-between;">
+        <div style="display:flex; align-items:center; gap:14px;">
+          <svg width="36" height="36" viewBox="0 0 80 80" fill="none">
+            <path d="M40 10 C40 10 62 20 62 40 C62 56 52 66 40 70 C28 66 18 56 18 40 C18 20 40 10 40 10Z" fill="rgba(244,239,230,0.15)"/>
+            <path d="M40 70 L40 24" stroke="#7FA882" stroke-width="1.5"/>
+            <path d="M40 48 C40 48 30 38 25 26" stroke="#7FA882" stroke-width="1.1" fill="none"/>
+            <path d="M40 38 C40 38 50 30 55 18" stroke="#7FA882" stroke-width="1.1" fill="none"/>
+          </svg>
+          <div>
+            <div style="font-family:var(--serif); font-size:18px; color:var(--cream); font-weight:400; line-height:1;">Garden & Backyard</div>
+            <div style="font-size:8px; letter-spacing:0.3em; text-transform:uppercase; color:var(--fern); margin-top:2px;">Maintenance</div>
+          </div>
+        </div>
+        <div style="text-align:right; font-size:11px; color:var(--mist);">
+          <div>hello@gardenbackyard.com</div>
+          <div>+1 (555) 234-5678</div>
+          <div>www.gardenbackyard.com</div>
+        </div>
+      </div>
+
+      <!-- Body -->
+      <div style="padding:40px; background:var(--cream);">
+        <div style="font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:var(--sage); margin-bottom:6px;">Cotización de Servicios</div>
+        <div style="font-family:var(--serif); font-size:24px; color:var(--forest); margin-bottom:24px;">Mantenimiento mensual de jardín</div>
+
+        <div style="background:white; border-radius:8px; padding:20px; border:0.5px solid var(--parchment); margin-bottom:20px;">
+          <div style="display:grid; grid-template-columns:1fr auto; gap:8px; font-size:13px; color:var(--charcoal);">
+            <span>Poda y recorte de arbustos</span><span style="color:var(--forest); font-weight:500;">$60.00</span>
+            <span>Corte de césped (2 visitas)</span><span style="color:var(--forest); font-weight:500;">$80.00</span>
+            <span>Limpieza general de patio</span><span style="color:var(--forest); font-weight:500;">$40.00</span>
+            <span style="border-top:0.5px solid var(--parchment); padding-top:8px; font-weight:500;">Total mensual</span>
+            <span style="border-top:0.5px solid var(--parchment); padding-top:8px; color:var(--terra); font-weight:600;">$180.00</span>
+          </div>
+        </div>
+
+        <div style="font-size:11px; color:var(--ash); font-style:italic; font-family:var(--serif);">
+          "Nos comprometemos a mantener tu espacio exterior en perfectas condiciones durante todo el año."
+        </div>
+      </div>
+
+      <!-- Footer stripe -->
+      <div style="background:var(--terra); height:4px;"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ────────────────────────── FOOTER ────────────────────────── -->
+<div class="footer">
+  <div class="footer-brand">Garden & Backyard Maintenance</div>
+  <div style="margin:8px 0; color:var(--fern); font-family:'Cormorant Garamond',serif; font-style:italic; font-size:13px;">Where nature meets craftsmanship</div>
+  <div style="margin-top:16px;">Manual de Identidad Visual · 2026 · Todos los derechos reservados</div>
+</div>
+
 </body>
 </html>
