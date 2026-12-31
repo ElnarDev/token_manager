@@ -1,4 +1,4 @@
-import { invoke } from "@tauri-apps/api/core";
+import { invoke } from "./bridge";
 import "./styles.css";
 
 type Period = "day" | "week" | "month" | "session";
@@ -85,6 +85,51 @@ interface CopilotUsage {
   monthly_models: ModelCreditUsage[];
 }
 
+interface QuotaItem {
+  name: string;
+  entitlement: number;
+  remaining: number;
+  percent_used: number;
+  unlimited: boolean;
+}
+
+interface CopilotQuota {
+  username: string | null;
+  email: string | null;
+  plan: string;
+  sku: string | null;
+  reset_date: string | null;
+  quotas: QuotaItem[];
+}
+
+interface AccountQuota {
+  username: string;
+  quota: CopilotQuota | null;
+  error: string | null;
+}
+
+interface DeviceLogin {
+  device_code: string;
+  user_code: string;
+  verification_uri: string;
+  interval: number;
+  expires_in: number;
+}
+
+interface LoginPoll {
+  status: "pending" | "slow_down" | "ok";
+  username: string | null;
+  interval: number | null;
+}
+
+interface KiroUsage {
+  plan: string;
+  used: number;
+  limit: number;
+  reset_date: string | null;
+  updated_at: string;
+}
+
 const app = document.querySelector<HTMLDivElement>("#app")!;
 let period: Period = "day";
 let config: AppConfig | null = null;
@@ -130,6 +175,13 @@ function shell(): string {
     <main>
       <section class="panel">
         <div class="panel-head">
+          <h2>Cuota de uso</h2>
+        </div>
+        <div id="kiro-quota"></div>
+        <div id="copilot-quota" class="quota-block"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head">
           <h2>Consumo por modelo y suscripción</h2>
           <div class="chart-toolbar">
             <span id="chart-range" class="muted"></span>
@@ -137,18 +189,6 @@ function shell(): string {
           </div>
         </div>
         <div id="usage-chart" class="usage-groups"></div>
-        <div class="github-connection">
-          <label>
-            <span>Token de GitHub con lectura de facturación</span>
-            <input id="github-token" type="password" autocomplete="off" placeholder="ghp_… o github_pat_…" />
-          </label>
-          <div class="github-actions">
-            <button id="connect-github" class="primary">Conectar GitHub</button>
-            <button id="disconnect-github" class="ghost">Desconectar</button>
-            <span id="github-status" class="muted"></span>
-          </div>
-          <small class="muted">El token se guarda en el almacén seguro de Windows; nunca se escribe en la configuración ni se muestra de nuevo.</small>
-        </div>
       </section>
       <section id="summary" class="cards"></section>
       <section class="panel">
@@ -211,6 +251,191 @@ function renderSummary(): void {
   range.textContent = `${new Date(overview.from).toLocaleString("es-ES")} → ${new Date(overview.to).toLocaleString("es-ES")}`;
 }
 
+let kiroUsage: KiroUsage | null = null;
+let kiroError: string | null = null;
+
+function renderKiro(): void {
+  const el = document.querySelector<HTMLDivElement>("#kiro-quota")!;
+  if (!kiroUsage) {
+    el.innerHTML = `<p class="muted">${escapeHtml(kiroError ?? "Sin datos de Kiro.")}</p>`;
+    return;
+  }
+  const { plan, used, limit, reset_date, updated_at } = kiroUsage;
+  const percent = limit > 0 ? Math.min(100, (used / limit) * 100) : 0;
+  const tone = percent >= 90 ? "danger" : percent >= 70 ? "warn" : "ok";
+  const reset = reset_date
+    ? new Date(reset_date).toLocaleDateString("es-ES", { day: "2-digit", month: "2-digit", timeZone: "UTC" })
+    : "—";
+  el.innerHTML = `
+    <div class="kiro-head">
+      <span class="kiro-name">Kiro <span class="badge">${escapeHtml(plan)}</span></span>
+      <span class="muted">Reinicia el ${escapeHtml(reset)}</span>
+    </div>
+    <div class="kiro-progress">
+      <div class="bar quota-bar"><div class="fill ${tone}" style="width:${percent}%"></div></div>
+      <strong class="kiro-percent ${tone}-text">${fmtPct(percent)}</strong>
+    </div>
+    <small class="muted">${fmtCredits(used)} usados / ${fmtCredits(limit)} cubiertos en el plan · última lectura de Kiro: ${escapeHtml(updated_at)}</small>
+  `;
+}
+
+let copilotQuotas: AccountQuota[] = [];
+let copilotQuotaError: string | null = null;
+let deviceLogin: DeviceLogin | null = null;
+let loginMessage: string | null = null;
+let loginTimer: number | undefined;
+
+// Traduce el plan y el SKU de GitHub a un nombre legible (Free, Student, Pro…).
+function copilotPlanLabel(plan: string, sku: string | null): string {
+  const p = plan.toLowerCase();
+  const s = (sku ?? "").toLowerCase();
+  if (p === "enterprise") return "Enterprise";
+  if (p === "business") return "Business";
+  if (s.includes("educational") || s.includes("student")) return "Student";
+  if (s.includes("pro_plus") || s.includes("pro+") || s.includes("plus")) return "Pro+";
+  if (s.includes("free") || s.includes("limited")) return "Free";
+  if (s.includes("subscriber") || s.includes("pro") || s.includes("trial")) return s.includes("trial") ? "Pro (prueba)" : "Pro";
+  return sku || plan;
+}
+
+function renderCopilotQuota(): void {
+  const el = document.querySelector<HTMLDivElement>("#copilot-quota")!;
+  if (deviceLogin) {
+    el.innerHTML = `
+      <div class="kiro-head"><span class="kiro-name">GitHub Copilot</span></div>
+      <p>Escribe este código en <a href="${escapeHtml(deviceLogin.verification_uri)}" target="_blank" rel="noreferrer">${escapeHtml(deviceLogin.verification_uri)}</a>:</p>
+      <p class="device-code">${escapeHtml(deviceLogin.user_code)}</p>
+      <small class="muted">Esperando la autorización en GitHub…</small>
+      <div class="github-actions"><button id="cancel-login" class="ghost">Cancelar</button></div>
+    `;
+    document.querySelector<HTMLButtonElement>("#cancel-login")!.addEventListener("click", cancelLogin);
+    return;
+  }
+  if (copilotQuotas.length === 0) {
+    el.innerHTML = `
+      <div class="kiro-head"><span class="kiro-name">GitHub Copilot</span></div>
+      <p class="muted">${escapeHtml(loginMessage ?? copilotQuotaError ?? "Inicia sesión con GitHub para ver tu cuota de Copilot. Solo hace falta la primera vez.")}</p>
+      <div class="github-actions"><button id="login-github" class="primary">Iniciar sesión con GitHub</button></div>
+    `;
+    document.querySelector<HTMLButtonElement>("#login-github")!.addEventListener("click", () => void startGitHubLogin());
+    return;
+  }
+  const accounts = copilotQuotas.map(renderCopilotAccount).join("");
+  const listError = copilotQuotaError
+    ? `<p class="muted">${escapeHtml(copilotQuotaError)}</p>`
+    : "";
+  const hint = loginMessage ? `<p class="muted">${escapeHtml(loginMessage)}</p>` : "";
+  el.innerHTML = `
+    ${accounts}${listError}${hint}
+    <div class="github-actions">
+      <button id="login-github" class="ghost">+ Agregar cuenta de GitHub</button>
+      <small class="muted">Antes de autorizar, entra en github.com con la cuenta que quieras agregar.</small>
+    </div>
+  `;
+  document.querySelector<HTMLButtonElement>("#login-github")!.addEventListener("click", () => void startGitHubLogin());
+  el.querySelectorAll<HTMLButtonElement>("[data-remove-account]").forEach((button) => {
+    button.addEventListener("click", () => void removeGitHubAccount(button.dataset.removeAccount!));
+  });
+}
+
+function renderCopilotAccount(item: AccountQuota): string {
+  const remove = `<button class="ghost small" data-remove-account="${escapeHtml(item.username)}">Quitar</button>`;
+  const q = item.quota;
+  if (!q || q.quotas.length === 0) {
+    return `
+      <div class="copilot-account">
+        <div class="kiro-head">
+          <span class="kiro-name">GitHub Copilot <span class="muted">@${escapeHtml(item.username)}</span></span>
+          ${remove}
+        </div>
+        <p class="muted">${escapeHtml(item.error ?? "Sin datos de Copilot.")}</p>
+      </div>
+    `;
+  }
+  const main =
+    q.quotas.find((x) => x.name === "premium_interactions" && !x.unlimited) ??
+    q.quotas.find((x) => !x.unlimited) ??
+    q.quotas[0];
+  const percent = main.percent_used;
+  const tone = percent >= 90 ? "danger" : percent >= 70 ? "warn" : "ok";
+  const reset = q.reset_date
+    ? new Date(q.reset_date).toLocaleDateString("es-ES", { day: "2-digit", month: "2-digit", timeZone: "UTC" })
+    : "—";
+  const account = [`@${q.username ?? item.username}`, q.email].filter(Boolean).join(" · ");
+  return `
+    <div class="copilot-account">
+      <div class="kiro-head">
+        <span class="kiro-name">GitHub Copilot <span class="badge" title="${escapeHtml(`${q.plan} · ${q.sku ?? "sin SKU"}`)}">Copilot ${escapeHtml(copilotPlanLabel(q.plan, q.sku))}</span></span>
+        <span class="muted">Reinicia el ${escapeHtml(reset)} ${remove}</span>
+      </div>
+      <div class="kiro-progress">
+        <div class="bar quota-bar"><div class="fill ${tone}" style="width:${percent}%"></div></div>
+        <strong class="kiro-percent ${tone}-text">${fmtPct(percent)}</strong>
+      </div>
+      <small class="muted">${fmtCredits(main.entitlement - main.remaining)} usados / ${fmtCredits(main.entitlement)} · ${escapeHtml(main.name)}</small>
+      <p class="account-line">Cuenta: <strong>${escapeHtml(account)}</strong></p>
+    </div>
+  `;
+}
+
+async function removeGitHubAccount(username: string): Promise<void> {
+  if (busy) return;
+  if (!window.confirm(`¿Quitar la cuenta @${username}? Se borrará su token del almacén seguro.`)) return;
+  try {
+    await invoke("github_remove_account", { username });
+    setStatus(`Cuenta @${username} quitada.`);
+  } catch (error) {
+    setStatus(`No se pudo quitar @${username}: ${String(error)}`);
+  }
+  await load();
+}
+
+async function startGitHubLogin(): Promise<void> {
+  if (deviceLogin) return;
+  loginMessage = "Solicitando código a GitHub…";
+  renderCopilotQuota();
+  try {
+    deviceLogin = await invoke<DeviceLogin>("github_login_start");
+    loginMessage = null;
+  } catch (error) {
+    loginMessage = String(error);
+    renderCopilotQuota();
+    return;
+  }
+  renderCopilotQuota();
+  scheduleLoginPoll(deviceLogin.interval);
+}
+
+function scheduleLoginPoll(seconds: number): void {
+  loginTimer = window.setTimeout(() => void pollLogin(), seconds * 1000);
+}
+
+async function pollLogin(): Promise<void> {
+  if (!deviceLogin) return;
+  try {
+    const result = await invoke<LoginPoll>("github_login_poll", { deviceCode: deviceLogin.device_code });
+    if (result.status === "ok") {
+      deviceLogin = null;
+      setStatus(`Sesión iniciada como @${result.username}`);
+      await load();
+      return;
+    }
+    if (result.status === "slow_down" && result.interval) deviceLogin.interval = result.interval;
+    scheduleLoginPoll(deviceLogin.interval);
+  } catch (error) {
+    deviceLogin = null;
+    loginMessage = String(error);
+    renderCopilotQuota();
+  }
+}
+
+function cancelLogin(): void {
+  window.clearTimeout(loginTimer);
+  deviceLogin = null;
+  loginMessage = null;
+  renderCopilotQuota();
+}
+
 function renderLimits(): void {
   const el = document.querySelector<HTMLDivElement>("#limits")!;
   if (!config) return;
@@ -256,14 +481,10 @@ function renderLimits(): void {
 function renderUsageChart(): void {
   const el = document.querySelector<HTMLDivElement>("#usage-chart")!;
   const range = document.querySelector<HTMLSpanElement>("#chart-range")!;
-  const githubStatus = document.querySelector<HTMLSpanElement>("#github-status")!;
 
   range.textContent = period === "session"
     ? "La sesión no es un período de facturación de GitHub"
     : `Período: ${periodLabels[period]}${copilotUsage ? ` · ${copilotUsage.period_from} – ${copilotUsage.period_to}` : ""}`;
-  githubStatus.textContent = githubConnected
-    ? `Conectado${copilotUsage ? ` como @${copilotUsage.username}` : ""}`
-    : "GitHub no está conectado.";
 
   const groups: string[] = [];
   const monthlyLimit = config?.copilot_monthly_credits ?? 0;
@@ -397,6 +618,14 @@ async function load(): Promise<void> {
   setStatus("Cargando…");
   try {
     config = await invoke<AppConfig>("load_config");
+    try {
+      kiroUsage = await invoke<KiroUsage>("get_kiro_usage");
+      kiroError = null;
+    } catch (error) {
+      kiroUsage = null;
+      kiroError = String(error);
+    }
+    renderKiro();
     renderLimits();
     try {
       overview = await invoke<Overview>("get_overview", { period });
@@ -412,18 +641,27 @@ async function load(): Promise<void> {
     }
     try {
       githubConnected = await invoke<boolean>("github_is_connected");
-      if (githubConnected) {
-        copilotUsage = await invoke<CopilotUsage>("get_copilot_usage", { period });
-        copilotError = null;
-      } else {
-        copilotUsage = null;
-        copilotError = null;
-      }
     } catch (error) {
-      copilotUsage = null;
-      copilotError = String(error);
       githubConnected = false;
+      copilotError = String(error);
     }
+    copilotUsage = null;
+    copilotQuotas = [];
+    copilotQuotaError = null;
+    if (githubConnected) {
+      copilotError = null;
+      try {
+        copilotQuotas = await invoke<AccountQuota[]>("get_copilot_quotas");
+      } catch (error) {
+        copilotQuotaError = String(error);
+      }
+      try {
+        copilotUsage = await invoke<CopilotUsage>("get_copilot_usage", { period });
+      } catch (error) {
+        copilotError = String(error);
+      }
+    }
+    renderCopilotQuota();
     renderUsageChart();
     if (overview) setStatus(`OpenCode: ${overview.db_path}`);
     if (copilotError && githubConnected) setStatus(`GitHub Copilot: ${copilotError}`);
@@ -465,42 +703,6 @@ async function saveLimits(): Promise<void> {
   }
 }
 
-async function connectGitHub(): Promise<void> {
-  if (busy) return;
-  const input = document.querySelector<HTMLInputElement>("#github-token")!;
-  const token = input.value.trim();
-  if (!token) {
-    setStatus("Ingresa un token de GitHub con lectura de facturación.");
-    return;
-  }
-  busy = true;
-  setStatus("Validando y guardando token de forma segura…");
-  try {
-    const username = await invoke<string>("connect_github", { token });
-    input.value = "";
-    setStatus(`Token de GitHub guardado de forma segura para @${username}.`);
-  } catch (error) {
-    setStatus(`No se pudo conectar GitHub: ${String(error)}`);
-  } finally {
-    busy = false;
-    await load();
-  }
-}
-
-async function disconnectGitHub(): Promise<void> {
-  if (busy) return;
-  busy = true;
-  try {
-    await invoke("disconnect_github");
-    setStatus("Token de GitHub eliminado del almacén seguro.");
-  } catch (error) {
-    setStatus(`No se pudo desconectar GitHub: ${String(error)}`);
-  } finally {
-    busy = false;
-    await load();
-  }
-}
-
 async function refreshCatalog(): Promise<void> {
   if (busy) return;
   busy = true;
@@ -527,8 +729,6 @@ function bind(): void {
   });
   document.querySelector<HTMLButtonElement>("#save-limits")!.addEventListener("click", () => void saveLimits());
   document.querySelector<HTMLButtonElement>("#refresh-catalog")!.addEventListener("click", () => void refreshCatalog());
-  document.querySelector<HTMLButtonElement>("#connect-github")!.addEventListener("click", () => void connectGitHub());
-  document.querySelector<HTMLButtonElement>("#disconnect-github")!.addEventListener("click", () => void disconnectGitHub());
   document.querySelector<HTMLButtonElement>("#refresh-usage")!.addEventListener("click", () => void load());
 }
 
